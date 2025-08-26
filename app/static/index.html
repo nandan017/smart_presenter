@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Presenter | Upload</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Clash Display', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <style> body { background-color: #000; } </style>
+</head>
+<body class="bg-black text-white font-sans flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-lg p-8 space-y-6 bg-gray-900 rounded-xl border border-gray-700">
+        <h1 class="text-3xl text-center">Register to Present</h1>
+        <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-6">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-300">Your Name</label>
+                <input type="text" name="name" id="name" required class="mt-1 block w-full bg-gray-800 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <div>
+                <label for="duration" class="block text-sm font-medium text-gray-300">Presentation Duration (minutes)</label>
+                <input type="number" name="duration" id="duration" required min="1" class="mt-1 block w-full bg-gray-800 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <div>
+                <label for="headshot" class="block text-sm font-medium text-gray-300">Your Headshot (for recognition)</label>
+                <input type="file" name="headshot" id="headshot" required accept="image/png, image/jpeg" class="mt-1 block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-500 file:text-white hover:file:bg-indigo-600">
+            </div>
+            <div>
+                <label for="presentation" class="block text-sm font-medium text-gray-300">Presentation File</label>
+                <input type="file" name="presentation" id="presentation" required accept=".pptx, .pdf, .png, .jpg, .jpeg" class="mt-1 block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-500 file:text-white hover:file:bg-indigo-600">
+            </div>
+            <div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Upload & Register
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
